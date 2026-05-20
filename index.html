@@ -1,0 +1,3965 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abdul Hadi Mehthash — Full Stack Developer</title>
+  <!-- Supabase Client CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="icon" type="image/jpeg"
+    href="data:image/jpeg;base64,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PPPIgvPPPAggggggggkvPNPKAgvvPCgkvPKAlPFPIjvIPPAgggggggghvPBvLAgvvPPPPPPKAlPFPOtPKPPAggggggggnPPktPDgvvPMMMPPKAlPEtLHKIPPAggggggggvPHPHPKAvvPAglvPKAlPAvPPLAPPAgggggggvPPMMNPPAvvPAglvPKAlPAkPPAgPPAhQgggggvPKAghtPPPvPAglvPKAlPAkvPAgPPBVLSAgggggogggoggkggoggogggggokgkgoggklvSAgggggggggggggggggggggggggggggggggkkggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggv//EACQRAAEDAwMEAwAAAAAAAAAAAAECAwQAEVAFEiExQGBhEDCB/9oACAECAQE/APOxhRhRhRhRhRhR2rjqGxuWbCm5TLpshQJ+8doSALmpUlclwrV+eqBtyK0ySqQzdfUcYJSdwINPsqYWW19R8aQwppm6uqucG/FakCzgvTWmRmjuCbn34b//xAApEQABAwIEAwkAAAAAAAAAAAABAgMEABEFEiFBUFFhBhBgcYCBkbHw/9oACAEDAQE/APTcyw4+rK0kk9Kfw+SwnM62QOduBpSVEJG9QILcJkNIHmeZogEWNY7BTDk2b0SoXHTmOBIUUKChtUWSiU0l1s6H9bu7Ry0SJWVBuEi3vvwOJPkQzdlVvr4qRjs19ORS7Dpp4N//xABEEAAAAwMEDA0DBAICAwAAAAABAgMABAUGESByEBITFBUWMTVUcZLBISIyMzRAQUJSY4GRojBRc1NhodEjYCWAQ4Kx/9oACAEBAAE/Av8Ar64OSz8oJEACcAnGdsXn7y9psXn7y9psXn7y9psXn7y9psXn7y9pohDXhwAgrgWY2SYaZQthAAyi2Lz95e02Lz95e02Lz95e02Lz95e02Lz95e0z66qOa9yWmtpp+CiATjM2Lz95e02Lz95e02Lz95e02Lz95e02Lz95e0z86KuS1yWmtpp+Cy7QR7eECKp2lqYJwnM2Lz95e02Lz95e02Lz95e02Lz95e02Lz95e02Lz95e0z0gd2XMiryy0XCFPL8kKiAFtQGbhFsXn7y9psXn7y9psXn7y9psXn7y9psXn7y9psXn7y9pn9yWcVCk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">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Bebas+Neue&family=Barlow+Condensed:wght@700;800;900&display=swap"
+    rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@300,400,500,600,700&display=swap" rel="stylesheet">
+  <style>
+    @import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@300,400,500,700,800,900&display=swap');
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    :root {
+      --orange: #ff6b00;
+      --orange2: #ff7a18;
+      --dark: #000000;
+      --dark2: #0a0300;
+      --white: #ffffff;
+      --font-head: 'Bebas Neue', 'Barlow Condensed', 'Cabinet Grotesk', 'Arial Black', sans-serif;
+      --font-display: 'Bebas Neue', 'Impact', 'Arial Black', sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--dark2);
+      color: var(--white);
+      overflow-x: hidden;
+      cursor: none
+    }
+
+    /* ─── CURSOR (desktop only) ─── */
+    .cur {
+      width: 10px;
+      height: 10px;
+      background: var(--orange);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: width .18s, height .18s;
+      mix-blend-mode: difference
+    }
+
+    .cur-ring {
+      width: 34px;
+      height: 34px;
+      border: 1.5px solid var(--orange);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: all .14s ease;
+      opacity: .55
+    }
+
+    @media(hover:none), (pointer:coarse) {
+      body {
+        cursor: auto
+      }
+
+      .cur,
+      .cur-ring {
+        display: none
+      }
+
+      a,
+      button,
+      .svc,
+      .svc-card,
+      .proj-card,
+      .testi-card,
+      .cbtn,
+      .btn-p,
+      .btn-g,
+      .nav-cta,
+      .c-link {
+        cursor: pointer
+      }
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 52px;
+    }
+
+    .nav-logo {
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .nav-pill {
+      display: flex;
+      gap: 4px;
+      background: rgba(255, 255, 255, .06);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, .1);
+      border-radius: 100px;
+      padding: 5px;
+    }
+
+    .nav-pill a {
+      color: rgba(255, 255, 255, .6);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 20px;
+      border-radius: 100px;
+      transition: all .22s;
+      letter-spacing: .01em;
+      font-family: var(--font-body);
+    }
+
+    .nav-pill a.active,
+    .nav-pill a:hover {
+      background: var(--white);
+      color: #0a0300
+    }
+
+    .nav-pill a.active {
+      background: var(--white) !important;
+      color: #0a0300 !important;
+    }
+
+    .nav-cta {
+      background: var(--orange);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 22px;
+      border-radius: 100px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      letter-spacing: .02em;
+      font-family: var(--font-body);
+      border: none;
+      cursor: none;
+      box-shadow: 0 0 0 0 rgba(255, 107, 0, .4);
+      transition: all .22s;
+    }
+
+    .nav-cta:hover {
+      background: var(--orange2);
+      box-shadow: 0 0 28px rgba(255, 107, 0, .45);
+      transform: translateY(-1px)
+    }
+
+    .nav-cta .arr {
+      width: 22px;
+      height: 22px;
+      background: rgba(255, 255, 255, .18);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px
+    }
+
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      z-index: 300
+    }
+
+    .nav-hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: all .3s
+    }
+
+    .nav-hamburger.open span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px)
+    }
+
+    .nav-hamburger.open span:nth-child(2) {
+      opacity: 0
+    }
+
+    .nav-hamburger.open span:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -5px)
+    }
+
+    .nav-drawer {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 250;
+      background: rgba(0, 0, 0, .97);
+      backdrop-filter: blur(20px);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s;
+    }
+
+    .nav-drawer.open {
+      opacity: 1;
+      pointer-events: all
+    }
+
+    .nav-drawer a {
+      font-family: var(--font-head);
+      font-size: clamp(36px, 10vw, 56px);
+      color: rgba(255, 255, 255, .7);
+      text-decoration: none;
+      letter-spacing: .08em;
+      transition: color .2s;
+    }
+
+    .nav-drawer a:hover {
+      color: var(--orange)
+    }
+
+    .nav-drawer .nav-cta {
+      font-size: 15px;
+      padding: 14px 32px;
+      margin-top: 10px
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: radial-gradient(ellipse 130% 80% at 50% -5%, #ff6b00 0%, #c23d00 20%, #5c1200 42%, #1a0400 65%, #000000 100%);
+    }
+
+    #noise {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none
+    }
+
+    .hero-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, .0) 50%, rgba(0, 0, 0, .75) 85%, #000 100%),
+        radial-gradient(ellipse 30% 50% at 0% 50%, rgba(0, 0, 0, .4) 0%, transparent 100%),
+        radial-gradient(ellipse 30% 50% at 100% 50%, rgba(0, 0, 0, .4) 0%, transparent 100%);
+    }
+
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: clamp(72px, 18vw, 240px);
+      font-weight: 400;
+      line-height: 1;
+      color: rgba(255, 255, 255, .97);
+      letter-spacing: .02em;
+      white-space: nowrap;
+      text-align: center;
+      -webkit-text-stroke: 1px rgba(255, 255, 255, .05);
+    }
+
+    .hero-photo {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      height: 91vh;
+      z-index: 4;
+      pointer-events: none;
+      object-fit: contain;
+      object-position: bottom center;
+      -webkit-mask-image: linear-gradient(to bottom, black 55%, rgba(0, 0, 0, .0) 100%);
+      mask-image: linear-gradient(to bottom, black 55%, rgba(0, 0, 0, .0) 100%);
+      filter: brightness(1.05) contrast(1.03);
+    }
+
+    .hero-photo-glow {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60vw;
+      height: 60vh;
+      z-index: 3;
+      pointer-events: none;
+      background: radial-gradient(ellipse 70% 70% at 50% 10%, rgba(255, 107, 0, .35) 0%, transparent 70%);
+      filter: blur(50px);
+    }
+
+    .hero-name-wrap {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -55%);
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .hero-hi {
+      font-size: 15px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, .75);
+      letter-spacing: .05em;
+      font-family: var(--font-body);
+      white-space: nowrap;
+      margin-bottom: 4px;
+      align-self: flex-start;
+      padding-left: 6px;
+    }
+
+    .hero-fg {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      pointer-events: none
+    }
+
+    .hero-left {
+      position: absolute;
+      bottom: 80px;
+      left: 52px;
+      max-width: 360px;
+      pointer-events: all;
+    }
+
+    .h-trust {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--orange);
+      margin-bottom: 14px;
+      letter-spacing: .06em;
+      font-family: var(--font-body);
+      text-transform: uppercase;
+    }
+
+    .h-trust::before {
+      content: '✦';
+      font-size: 9px
+    }
+
+    .h-headline {
+      font-family: var(--font-head);
+      font-size: clamp(26px, 3.4vw, 46px);
+      font-weight: 800;
+      line-height: 1.05;
+      color: var(--white);
+      margin-bottom: 28px;
+      letter-spacing: -.025em;
+    }
+
+    .h-btns {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap
+    }
+
+    .btn-p {
+      background: var(--orange);
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 600;
+      font-family: var(--font-body);
+      padding: 13px 24px;
+      border-radius: 100px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      letter-spacing: .02em;
+      border: none;
+      cursor: pointer;
+      transition: all .22s;
+      box-shadow: 0 4px 20px rgba(255, 107, 0, .3);
+    }
+
+    .btn-p:hover {
+      background: var(--orange2);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(255, 107, 0, .45)
+    }
+
+    .btn-p .bi {
+      width: 26px;
+      height: 26px;
+      background: rgba(255, 255, 255, .18);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px
+    }
+
+    .btn-g {
+      color: rgba(255, 255, 255, .78);
+      font-size: 14px;
+      font-weight: 500;
+      font-family: var(--font-body);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      letter-spacing: .02em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color .2s;
+    }
+
+    .btn-g:hover {
+      color: var(--white)
+    }
+
+    .hero-card {
+      position: absolute;
+      bottom: 80px;
+      right: 52px;
+      background: rgba(8, 2, 0, .78);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, .1);
+      border-radius: 20px;
+      padding: 18px 20px;
+      width: 272px;
+      pointer-events: all;
+    }
+
+    .card-avs {
+      display: flex;
+      margin-bottom: 10px
+    }
+
+    .av {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid rgba(8, 2, 0, .9);
+      margin-right: -8px;
+      overflow: hidden;
+      font-size: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 220, 200, .9);
+      font-weight: 700;
+      font-family: var(--font-body);
+    }
+
+    .av1 {
+      background: #7a3200
+    }
+
+    .av2 {
+      background: #552200
+    }
+
+    .av3 {
+      background: #8b1400
+    }
+
+    .av4 {
+      background: #3d1200
+    }
+
+    .av5 {
+      background: #b84200
+    }
+
+    .card-txt {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, .82);
+      margin-bottom: 12px;
+      font-family: var(--font-body);
+    }
+
+    .card-txt strong {
+      color: var(--white);
+      font-weight: 600
+    }
+
+    .card-acts {
+      display: flex;
+      gap: 8px
+    }
+
+    .cbtn {
+      font-size: 11px;
+      font-weight: 600;
+      font-family: var(--font-body);
+      padding: 7px 14px;
+      border-radius: 100px;
+      text-decoration: none;
+      letter-spacing: .03em;
+      cursor: pointer;
+      border: none;
+      transition: all .2s;
+    }
+
+    .cbtn-p {
+      background: var(--orange);
+      color: var(--white)
+    }
+
+    .cbtn-p:hover {
+      background: var(--orange2)
+    }
+
+    .cbtn-s {
+      background: rgba(255, 255, 255, .1);
+      color: rgba(255, 255, 255, .6)
+    }
+
+    .cbtn-s:hover {
+      background: rgba(255, 255, 255, .17);
+      color: var(--white)
+    }
+
+    /* ─── TICKER ─── */
+    .ticker {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 7;
+      background: #000000;
+      border-top: 1px solid rgba(255, 255, 255, .07);
+      padding: 13px 0;
+      overflow: hidden;
+    }
+
+    .ticker-inner {
+      display: flex;
+      gap: 0;
+      animation: tick 26s linear infinite;
+      width: max-content
+    }
+
+    .t-item {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: 0 38px;
+      font-family: var(--font-head);
+      font-size: clamp(14px, 2vw, 30px);
+      font-weight: 900;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .94);
+      white-space: nowrap;
+    }
+
+    .t-dot {
+      width: 10px;
+      height: 10px;
+      background: var(--orange);
+      clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    @keyframes tick {
+      0% {
+        transform: translateX(0)
+      }
+
+      100% {
+        transform: translateX(-50%)
+      }
+    }
+
+    /* ─── SECTIONS ─── */
+    section {
+      position: relative;
+      z-index: 10
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 12px;
+      font-family: var(--font-body)
+    }
+
+    .section-title {
+      font-family: var(--font-head);
+      font-size: clamp(42px, 6vw, 80px);
+      font-weight: 900;
+      line-height: .9;
+      letter-spacing: -.03em;
+      color: var(--white);
+      margin-bottom: 24px
+    }
+
+    /* ─── ABOUT ─── */
+    .about-sec {
+      padding: 120px 52px;
+      background: #000
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+      max-width: 1200px;
+      margin: 0 auto
+    }
+
+    .about-txt {
+      font-size: 16px;
+      line-height: 1.75;
+      color: rgba(255, 255, 255, .68);
+      margin-bottom: 40px;
+      font-family: var(--font-body)
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: rgba(255, 255, 255, .07);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .07)
+    }
+
+    .stat-box {
+      padding: 24px;
+      background: rgba(255, 255, 255, .025)
+    }
+
+    .stat-box:hover {
+      background: rgba(255, 107, 0, .07)
+    }
+
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 48px;
+      font-weight: 400;
+      line-height: 1;
+      color: var(--orange);
+      margin-bottom: 6px;
+      letter-spacing: .03em
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      color: rgba(255, 255, 255, .6);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-family: var(--font-body);
+      font-weight: 600
+    }
+
+    .tech-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px
+    }
+
+    .tech-chip {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      border-radius: 100px;
+      background: rgba(255, 255, 255, .05);
+      border: 1px solid rgba(255, 255, 255, .1);
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, .8);
+      font-family: var(--font-body);
+      letter-spacing: .02em;
+      transition: all .2s;
+    }
+
+    .tech-chip:hover {
+      background: rgba(255, 107, 0, .12);
+      border-color: rgba(255, 107, 0, .3);
+      color: var(--white)
+    }
+
+    .tc-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--orange);
+      border-radius: 50%;
+      flex-shrink: 0
+    }
+
+    /* ─── SERVICES ─── */
+    .svc-sec {
+      padding: 120px 52px;
+      background: #000
+    }
+
+    .svc-sec-inner {
+      max-width: 1200px;
+      margin: 0 auto
+    }
+
+    .svc-sec-head {
+      margin-bottom: 70px
+    }
+
+    .svc-sub {
+      font-size: 18px;
+      color: rgba(255, 255, 255, .6);
+      margin-top: 16px;
+      font-family: var(--font-body)
+    }
+
+    .svc-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .svc-list-item {
+      display: grid;
+      grid-template-columns: 80px 1fr auto;
+      align-items: center;
+      gap: 40px;
+      padding: 36px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, .1);
+      cursor: pointer;
+      position: relative;
+      transition: all .3s ease;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .svc-list-item:first-child {
+      border-top: 1px solid rgba(255, 255, 255, .1);
+    }
+
+    .svc-list-item::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--orange);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .4s ease;
+    }
+
+    .svc-list-item:hover::after {
+      transform: scaleX(1);
+    }
+
+    .svc-list-item:hover .svc-list-num {
+      color: var(--orange);
+    }
+
+    .svc-list-item:hover .svc-list-title {
+      letter-spacing: .04em;
+    }
+
+    .svc-list-desc {
+      font-size: 14px;
+      color: rgba(255, 255, 255, .5);
+      line-height: 1.65;
+      font-family: var(--font-body);
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .4s ease, opacity .4s ease, margin .3s ease;
+      opacity: 0;
+      margin-top: 0;
+    }
+
+    .svc-list-item:hover .svc-list-desc,
+    .svc-list-item.open .svc-list-desc {
+      max-height: 120px;
+      opacity: 1;
+      margin-top: 8px;
+    }
+
+    .svc-list-item.open .svc-arr-circle {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #fff;
+      transform: rotate(45deg);
+    }
+
+    .svc-list-item.open .svc-list-title {
+      color: var(--orange);
+    }
+
+    .svc-list-item.open .svc-list-tags span {
+      background: rgba(255, 107, 0, .1);
+      border-color: rgba(255, 107, 0, .2);
+      color: rgba(255, 200, 150, .9);
+    }
+
+    .svc-list-num {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, .3);
+      letter-spacing: .1em;
+      transition: color .3s;
+      line-height: 1;
+    }
+
+    .svc-list-main {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .svc-list-title {
+      font-family: var(--font-display);
+      font-size: clamp(40px, 5.5vw, 80px);
+      font-weight: 400;
+      line-height: 1;
+      color: var(--white);
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      transition: letter-spacing .3s ease;
+    }
+
+    .svc-list-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 4px;
+    }
+
+    .svc-list-tags span {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 13px;
+      border-radius: 100px;
+      background: rgba(255, 255, 255, .07);
+      color: rgba(255, 255, 255, .55);
+      font-family: var(--font-body);
+      letter-spacing: .04em;
+      border: 1px solid rgba(255, 255, 255, .09);
+      transition: all .2s;
+    }
+
+    .svc-list-item:hover .svc-list-tags span {
+      background: rgba(255, 107, 0, .1);
+      border-color: rgba(255, 107, 0, .2);
+      color: rgba(255, 200, 150, .9);
+    }
+
+    .svc-arr-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, .25);
+      background: transparent;
+      color: rgba(255, 255, 255, .6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      transition: all .3s ease;
+    }
+
+    .svc-cta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 50px;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .svc-cta-txt {
+      font-family: var(--font-head);
+      font-size: clamp(22px, 2.8vw, 36px);
+      color: rgba(255, 255, 255, .7);
+      letter-spacing: -.01em;
+    }
+
+    .svc-cta-txt span {
+      color: var(--orange);
+    }
+
+    /* ─── PROJECTS ─── */
+    .proj-sec {
+      padding: 120px 52px;
+      background: #000
+    }
+
+    .proj-inner {
+      max-width: 1200px;
+      margin: 0 auto
+    }
+
+    .proj-head {
+      margin-bottom: 60px
+    }
+
+    .proj-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px
+    }
+
+    .proj-card {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .08);
+      padding: 40px 36px;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      cursor: pointer;
+      transition: all .35s ease;
+    }
+
+    .proj-card-big {
+      min-height: 340px
+    }
+
+    .proj-card-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      transition: transform .5s ease
+    }
+
+    .proj-card:hover .proj-card-bg {
+      transform: scale(1.04)
+    }
+
+    .proj-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(to top, rgba(0, 0, 0, .9) 0%, rgba(0, 0, 0, .3) 60%, transparent 100%)
+    }
+
+    .proj-card:hover {
+      border-color: rgba(255, 107, 0, .3);
+      transform: translateY(-3px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .5)
+    }
+
+    .proj-tag {
+      position: absolute;
+      top: 24px;
+      left: 36px;
+      z-index: 2;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--orange);
+      font-family: var(--font-body);
+      background: rgba(255, 107, 0, .12);
+      border: 1px solid rgba(255, 107, 0, .2);
+      padding: 5px 13px;
+      border-radius: 100px
+    }
+
+    .proj-content {
+      position: relative;
+      z-index: 2
+    }
+
+    .proj-title {
+      font-family: var(--font-display);
+      font-size: clamp(20px, 2vw, 28px);
+      font-weight: 400;
+      color: #fff;
+      margin-bottom: 10px;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      line-height: 1.1
+    }
+
+    .proj-desc {
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, .55);
+      line-height: 1.6;
+      font-family: var(--font-body);
+      margin-bottom: 16px
+    }
+
+    .proj-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px
+    }
+
+    .proj-tech span {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 100px;
+      background: rgba(255, 255, 255, .08);
+      color: rgba(255, 255, 255, .6);
+      font-family: var(--font-body)
+    }
+
+    .proj-num {
+      position: absolute;
+      top: 20px;
+      right: 28px;
+      z-index: 2;
+      font-family: var(--font-display);
+      font-size: 80px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, .04);
+      line-height: 1;
+      letter-spacing: .05em;
+      pointer-events: none
+    }
+
+    .proj-link {
+      position: absolute;
+      bottom: 28px;
+      right: 28px;
+      z-index: 3;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--orange);
+      font-family: var(--font-body);
+      letter-spacing: .04em;
+      text-decoration: none;
+      background: rgba(255, 107, 0, .1);
+      border: 1px solid rgba(255, 107, 0, .2);
+      padding: 7px 16px;
+      border-radius: 100px;
+      transition: all .22s
+    }
+
+    .proj-link:hover {
+      background: var(--orange);
+      color: var(--white)
+    }
+
+    /* ─── TESTIMONIALS ─── */
+    .testi-sec {
+      padding: 100px 0 100px;
+      background: #000;
+      overflow: hidden
+    }
+
+    .testi-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 52px
+    }
+
+    .testi-layout {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 60px;
+      align-items: start
+    }
+
+    .testi-left .section-label {
+      margin-bottom: 16px
+    }
+
+    .testi-left-title {
+      font-family: var(--font-head);
+      font-size: clamp(36px, 4vw, 52px);
+      font-weight: 900;
+      line-height: 1;
+      color: var(--white);
+      letter-spacing: -.02em;
+      margin-bottom: 28px
+    }
+
+    .testi-arrows {
+      display: flex;
+      gap: 10px
+    }
+
+    .testi-arr {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, .2);
+      background: transparent;
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all .22s;
+      flex-shrink: 0
+    }
+
+    .testi-arr:hover {
+      background: var(--orange);
+      border-color: var(--orange)
+    }
+
+    .testi-slider-wrap {
+      overflow: hidden;
+      position: relative
+    }
+
+    .testi-slider-track {
+      display: flex;
+      gap: 16px;
+      transition: transform .5s cubic-bezier(.4, 0, .2, 1)
+    }
+
+    .testi-card {
+      flex-shrink: 0;
+      width: 280px;
+      background: rgba(18, 6, 0, .85);
+      border: 1px solid rgba(255, 255, 255, .1);
+      border-radius: 16px;
+      padding: 28px 24px;
+      cursor: pointer;
+      transition: border-color .25s;
+    }
+
+    .testi-card:hover {
+      border-color: rgba(255, 107, 0, .3)
+    }
+
+    .testi-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px
+    }
+
+    .testi-card-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, .9);
+      font-family: var(--font-body)
+    }
+
+    .testi-card-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+      font-family: var(--font-body)
+    }
+
+    .testi-card-score {
+      font-family: var(--font-display);
+      font-size: 52px;
+      font-weight: 400;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 6px;
+      letter-spacing: .02em
+    }
+
+    .testi-card-stars {
+      color: var(--orange);
+      font-size: 14px;
+      letter-spacing: 2px;
+      margin-bottom: 14px
+    }
+
+    .testi-txt {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, .65);
+      font-family: var(--font-body)
+    }
+
+    /* ─── MARQUEE ─── */
+    .marquee-sec {
+      background: #000;
+      overflow: hidden;
+      padding: 0;
+      border-top: 1px solid rgba(255, 255, 255, .06);
+      border-bottom: 1px solid rgba(255, 255, 255, .06);
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 0;
+      animation: marquee 18s linear infinite;
+      width: max-content;
+      padding: 22px 0;
+    }
+
+    .marquee-item {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding: 0 32px;
+      font-family: 'Bebas Neue', 'Barlow Condensed', 'Arial Black', sans-serif;
+      font-size: clamp(80px, 12vw, 140px);
+      font-weight: 400;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      color: var(--white);
+      white-space: nowrap;
+      line-height: 1;
+    }
+
+    .marquee-star {
+      color: var(--orange);
+      font-size: .55em;
+      display: inline-block;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    @keyframes marquee {
+      0% {
+        transform: translateX(0)
+      }
+
+      100% {
+        transform: translateX(-50%)
+      }
+    }
+
+    /* ═══════════════════════════════════════════
+   CONTACT — FIXED MOBILE SOCIAL LINKS
+═══════════════════════════════════════════ */
+    .contact-sec {
+      padding: 100px 52px;
+      background: #000
+    }
+
+    .contact-in {
+      max-width: 1200px;
+      margin: 0 auto
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 80px;
+      align-items: start
+    }
+
+    .contact-left .section-label {
+      margin-bottom: 16px
+    }
+
+    .contact-ttl {
+      font-family: var(--font-head);
+      font-size: clamp(36px, 4.5vw, 56px);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -.02em;
+      color: var(--white);
+      margin-bottom: 14px
+    }
+
+    .contact-sub {
+      font-size: 14px;
+      color: rgba(255, 255, 255, .45);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      margin-bottom: 32px
+    }
+
+    /* Social links — FIXED: always column, never row */
+    .social-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, .1);
+      background: rgba(255, 255, 255, .03);
+      text-decoration: none;
+      color: rgba(255, 255, 255, .75);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 500;
+      transition: all .25s ease;
+      cursor: pointer;
+      /* Prevent overflow/wrapping issues */
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .social-link:hover {
+      border-color: rgba(255, 107, 0, .35);
+      background: rgba(255, 107, 0, .07);
+      color: #fff;
+      transform: translateX(4px);
+    }
+
+    .social-link svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      transition: all .25s;
+    }
+
+    .social-link:hover svg {
+      stroke: var(--orange);
+    }
+
+    /* Label truncates if too long */
+    .social-link-label {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .social-link-arr {
+      font-size: 12px;
+      color: rgba(255, 255, 255, .25);
+      transition: color .25s;
+      flex-shrink: 0;
+    }
+
+    .social-link:hover .social-link-arr {
+      color: var(--orange);
+    }
+
+    .social-link.github svg {
+      fill: rgba(255, 255, 255, .75);
+      stroke: none;
+    }
+
+    .social-link.github:hover svg {
+      fill: var(--orange);
+    }
+
+    /* Form */
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, .15);
+      margin-bottom: 24px;
+      position: relative
+    }
+
+    .form-field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, .45);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-family: var(--font-body);
+      margin-bottom: 10px
+    }
+
+    .form-field input,
+    .form-field textarea,
+    .form-field select {
+      background: transparent;
+      border: none;
+      outline: none;
+      font-size: 14px;
+      color: rgba(255, 255, 255, .7);
+      font-family: var(--font-body);
+      padding: 0;
+      resize: none;
+      width: 100%;
+    }
+
+    .form-field textarea {
+      min-height: 80px;
+      padding-top: 4px
+    }
+
+    .form-field select option {
+      background: #0a0300;
+      color: #fff
+    }
+
+    .form-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 28px
+    }
+
+    .form-check input[type=checkbox] {
+      width: 16px;
+      height: 16px;
+      border: 1px solid rgba(255, 255, 255, .25);
+      border-radius: 3px;
+      background: transparent;
+      accent-color: var(--orange);
+      flex-shrink: 0;
+      margin-top: 2px;
+      cursor: pointer;
+    }
+
+    .form-check-lbl {
+      font-size: 12px;
+      color: rgba(255, 255, 255, .4);
+      font-family: var(--font-body);
+      line-height: 1.5
+    }
+
+    .form-check-lbl a {
+      color: rgba(255, 107, 0, .75);
+      text-decoration: underline
+    }
+
+    .form-submit {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--orange);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: var(--font-body);
+      padding: 13px 24px;
+      border-radius: 100px;
+      border: none;
+      cursor: pointer;
+      letter-spacing: .03em;
+      transition: all .22s;
+      width: fit-content;
+    }
+
+    .form-submit:hover {
+      background: var(--orange2);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(255, 107, 0, .4)
+    }
+
+    .form-submit .arr {
+      width: 28px;
+      height: 28px;
+      background: rgba(255, 255, 255, .18);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 107, 0, .25), transparent);
+      margin: 0 52px
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #000;
+      padding: 70px 52px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 50px;
+    }
+
+    .footer-tagline {
+      font-family: var(--font-head);
+      font-size: clamp(28px, 3.5vw, 42px);
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--white);
+      letter-spacing: -.02em;
+      max-width: 380px;
+    }
+
+    .footer-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--orange);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: var(--font-body);
+      padding: 12px 22px;
+      border-radius: 100px;
+      text-decoration: none;
+      margin-top: 20px;
+      letter-spacing: .02em;
+      transition: all .22s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .footer-cta-btn:hover {
+      background: var(--orange2);
+      box-shadow: 0 8px 28px rgba(255, 107, 0, .4);
+      transform: translateY(-2px)
+    }
+
+    .footer-cta-btn .arr {
+      width: 26px;
+      height: 26px;
+      background: rgba(255, 255, 255, .18);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 10px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+
+    .footer-social-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, .15);
+      background: rgba(255, 255, 255, .04);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: all .22s;
+      flex-shrink: 0;
+    }
+
+    .footer-social-btn svg {
+      width: 16px;
+      height: 16px;
+      stroke: rgba(255, 255, 255, .55);
+      transition: all .22s;
+    }
+
+    .footer-social-btn:hover {
+      border-color: var(--orange);
+      background: rgba(255, 107, 0, .12);
+    }
+
+    .footer-social-btn:hover svg {
+      stroke: var(--orange);
+    }
+
+    .footer-social-btn.github svg {
+      fill: rgba(255, 255, 255, .55);
+      stroke: none;
+    }
+
+    .footer-social-btn.github:hover svg {
+      fill: var(--orange);
+    }
+
+    .footer-social-btn.whatsapp:hover {
+      border-color: #25d366;
+      background: rgba(37, 211, 102, .1);
+    }
+
+    .footer-social-btn.whatsapp:hover svg {
+      stroke: #25d366;
+    }
+
+    .footer-big-name {
+      font-family: 'Bebas Neue', 'Barlow Condensed', 'Arial Black', sans-serif;
+      font-size: clamp(100px, 18vw, 240px);
+      font-weight: 400;
+      line-height: .88;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      background: linear-gradient(to bottom, rgba(255, 107, 0, 1) 0%, rgba(200, 60, 0, .85) 30%, rgba(140, 30, 0, .6) 60%, rgba(80, 10, 0, .2) 85%, transparent 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-align: center;
+      width: 100%;
+      display: block;
+      user-select: none;
+      margin-top: 10px;
+      position: relative;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, .06);
+      padding: 18px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: rgba(255, 255, 255, .22);
+      font-family: var(--font-body);
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer-dots {
+      display: flex;
+      gap: 6px;
+      align-items: center
+    }
+
+    .footer-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .2)
+    }
+
+    .footer-dot.active {
+      background: var(--orange)
+    }
+
+    footer a {
+      color: rgba(255, 107, 0, .65);
+      text-decoration: none
+    }
+
+    footer a:hover {
+      color: var(--orange)
+    }
+
+    /* reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .7s ease, transform .7s ease
+    }
+
+    .reveal.on {
+      opacity: 1;
+      transform: translateY(0)
+    }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:1024px) {
+      nav {
+        padding: 18px 32px
+      }
+
+      .hero-name {
+        font-size: clamp(70px, 12vw, 140px)
+      }
+
+      .hero-photo {
+        height: 75vh
+      }
+
+      .hero-left {
+        left: 32px;
+        max-width: 300px
+      }
+
+      .hero-card {
+        width: 240px;
+        right: 32px
+      }
+
+      .about-sec,
+      .svc-sec,
+      .proj-sec,
+      .testi-sec,
+      .contact-sec {
+        padding: 90px 32px
+      }
+
+      .divider {
+        margin: 0 32px
+      }
+
+      footer {
+        padding: 24px 32px
+      }
+
+      .svc-list-title {
+        font-size: clamp(32px, 4.5vw, 60px);
+      }
+    }
+
+    @media(max-width:768px) {
+      nav {
+        padding: 16px 20px
+      }
+
+      .nav-pill {
+        display: none
+      }
+
+      .nav-cta {
+        display: none
+      }
+
+      .nav-hamburger {
+        display: flex
+      }
+
+      .hero {
+        min-height: auto;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-bg {
+        background: radial-gradient(ellipse 160% 70% at 50% 0%, #ff6b00 0%, #d44500 15%, #7a1c00 35%, #200500 58%, #000 100%);
+      }
+
+      .hero-photo-glow {
+        top: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        height: 55vw;
+        transform: none;
+        background: radial-gradient(ellipse 90% 60% at 50% 0%, rgba(255, 107, 0, .45) 0%, transparent 70%);
+        filter: blur(40px);
+        z-index: 1;
+      }
+
+      .hero-photo {
+        position: absolute;
+        top: 56px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: auto;
+        height: 70vw;
+        max-height: 340px;
+        object-fit: contain;
+        object-position: top center;
+        z-index: 3;
+        display: block !important;
+        -webkit-mask-image: linear-gradient(to bottom, black 0%, black 55%, rgba(0, 0, 0, 0) 100%);
+        mask-image: linear-gradient(to bottom, black 0%, black 55%, rgba(0, 0, 0, 0) 100%);
+      }
+
+      .hero-name-wrap {
+        position: relative;
+        top: auto;
+        left: auto;
+        right: auto;
+        transform: none;
+        z-index: 5;
+        width: 100%;
+        text-align: left;
+        padding: 0 18px;
+        margin-top: calc(56px + 44vw);
+        pointer-events: none;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero-hi {
+        font-size: 14px;
+        color: rgba(255, 255, 255, .85);
+        display: block;
+        margin-bottom: 0;
+        letter-spacing: .04em;
+        font-style: italic;
+        font-family: var(--font-body);
+      }
+
+      .hero-name {
+        font-size: clamp(56px, 17vw, 88px);
+        letter-spacing: .02em;
+        text-align: left;
+        line-height: .9;
+        white-space: nowrap;
+        overflow: visible;
+        text-shadow: 0 2px 20px rgba(0, 0, 0, .6);
+      }
+
+      .hero-fg {
+        position: relative;
+        bottom: auto;
+        left: auto;
+        right: auto;
+        z-index: 6;
+        padding: 20px 22px 36px;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        margin-top: 4px;
+        background: linear-gradient(to bottom, transparent 0%, #050100 28%);
+      }
+
+      .hero-left {
+        position: relative;
+        bottom: auto;
+        left: auto;
+        max-width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .h-trust {
+        font-size: 11.5px;
+        margin-bottom: 12px;
+      }
+
+      .h-headline {
+        font-size: clamp(28px, 8vw, 40px);
+        margin-bottom: 22px;
+      }
+
+      .h-btns {
+        gap: 12px;
+        flex-wrap: nowrap
+      }
+
+      .btn-p {
+        font-size: 15px;
+        padding: 15px 32px;
+        border-radius: 100px;
+        box-shadow: 0 6px 32px rgba(255, 107, 0, .5);
+        gap: 14px;
+      }
+
+      .btn-g {
+        display: none
+      }
+
+      .hero-card {
+        display: none
+      }
+
+      .ticker {
+        position: relative;
+        bottom: auto
+      }
+
+      .about-sec,
+      .svc-sec,
+      .proj-sec,
+      .testi-sec,
+      .contact-sec {
+        padding: 60px 20px
+      }
+
+      .divider {
+        margin: 0 20px
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 40px
+      }
+
+      .section-title {
+        font-size: clamp(38px, 10vw, 54px) !important
+      }
+
+      .stats-row {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .stat-num {
+        font-size: 38px
+      }
+
+      /* Services mobile */
+      .svc-list-item {
+        grid-template-columns: 50px 1fr 40px;
+        gap: 16px;
+        padding: 24px 0;
+      }
+
+      .svc-list-num {
+        font-size: 14px;
+      }
+
+      .svc-list-title {
+        font-size: clamp(28px, 8vw, 44px);
+      }
+
+      .svc-arr-circle {
+        width: 38px;
+        height: 38px;
+        font-size: 16px;
+      }
+
+      .svc-list-tags {
+        display: none;
+      }
+
+      .svc-cta-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .proj-grid {
+        grid-template-columns: 1fr
+      }
+
+      .proj-card,
+      .proj-card-big {
+        min-height: 240px;
+        padding: 28px 24px
+      }
+
+      .testi-layout {
+        grid-template-columns: 1fr;
+        gap: 30px
+      }
+
+      /* CONTACT MOBILE — FIXED LAYOUT */
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 40px
+      }
+
+      .contact-ttl {
+        font-size: clamp(48px, 12vw, 72px) !important
+      }
+
+      /* Social links: ALWAYS column on mobile — NO flex row */
+      .social-links {
+        flex-direction: column !important;
+        gap: 10px;
+      }
+
+      .social-link {
+        width: 100%;
+        flex: none !important;
+        min-width: unset !important;
+        /* Prevent email address overflow */
+        font-size: 12px;
+      }
+
+      .social-link-label {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      footer {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+        padding: 22px 20px
+      }
+    }
+
+    @media(max-width:480px) {
+      nav {
+        padding: 12px 16px
+      }
+
+      .hero-name {
+        font-size: clamp(44px, 14vw, 68px)
+      }
+
+      .hero-name-wrap {
+        margin-top: 48vw
+      }
+
+      .hero-photo {
+        height: 68vw;
+        max-height: 300px
+      }
+
+      .svc-list-title {
+        font-size: clamp(22px, 7vw, 36px);
+      }
+
+      .section-title {
+        font-size: clamp(34px, 9vw, 48px) !important
+      }
+
+      .contact-ttl {
+        font-size: clamp(42px, 13vw, 64px) !important
+      }
+
+      /* Extra small: make email even smaller */
+      .social-link.email .social-link-label {
+        font-size: 11px;
+      }
+    }
+
+    /* ─── ADMIN PANEL & OVERLAYS ─── */
+    .admin-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(4, 2, 0, 0.95);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      padding: 24px;
+    }
+
+    .admin-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .admin-card {
+      background: rgba(20, 10, 5, 0.7);
+      border: 1px solid rgba(255, 107, 0, 0.15);
+      border-radius: 24px;
+      padding: 40px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8), 0 0 40px rgba(255, 107, 0, 0.05);
+      position: relative;
+      transform: translateY(20px);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .admin-overlay.open .admin-card {
+      transform: translateY(0);
+    }
+
+    .admin-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .admin-header h2 {
+      font-family: var(--font-head);
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      color: var(--white);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .admin-header p {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.5);
+      font-family: var(--font-body);
+    }
+
+    .admin-close-btn {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 16px;
+    }
+
+    .admin-close-btn:hover {
+      background: var(--orange);
+      border-color: var(--orange);
+      transform: rotate(90deg);
+    }
+
+    /* Forms inside Admin */
+    .admin-field {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      padding-bottom: 8px;
+      transition: border-color 0.2s;
+      position: relative;
+    }
+
+    .admin-field:focus-within {
+      border-color: var(--orange);
+    }
+
+    .admin-field label {
+      font-size: 11px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.45);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-family: var(--font-body);
+      margin-bottom: 6px;
+    }
+
+    .admin-field input,
+    .admin-field textarea,
+    .admin-field select {
+      background: transparent;
+      border: none;
+      outline: none;
+      font-size: 14px;
+      color: var(--white);
+      font-family: var(--font-body);
+      width: 100%;
+    }
+
+    .admin-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: var(--font-body);
+      padding: 12px 24px;
+      border-radius: 100px;
+      border: none;
+      cursor: pointer;
+      letter-spacing: 0.02em;
+      transition: all 0.2s;
+      width: 100%;
+    }
+
+    .admin-btn-primary {
+      background: var(--orange);
+      color: var(--white);
+    }
+
+    .admin-btn-primary:hover {
+      background: var(--orange2);
+      transform: translateY(-1px);
+    }
+
+    .admin-btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .admin-btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: var(--white);
+    }
+
+    .admin-btn-danger {
+      background: #dc2626;
+      color: var(--white);
+    }
+
+    .admin-btn-danger:hover {
+      background: #b91c1c;
+    }
+
+    /* Admin Dashboard Panel */
+    .admin-dashboard-panel {
+      width: 100%;
+      max-width: 1100px;
+      height: 85vh;
+      background: rgba(10, 5, 2, 0.95);
+      border: 1px solid rgba(255, 107, 0, 0.2);
+      border-radius: 28px;
+      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.9);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      transform: translateY(30px);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .admin-overlay.open .admin-dashboard-panel {
+      transform: translateY(0);
+    }
+
+    .admin-dash-header {
+      padding: 24px 40px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 107, 0, 0.02);
+    }
+
+    .admin-dash-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .admin-dash-title h2 {
+      font-family: var(--font-head);
+      font-size: 28px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .admin-badge {
+      background: rgba(255, 107, 0, 0.15);
+      color: var(--orange);
+      border: 1px solid rgba(255, 107, 0, 0.3);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 100px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .admin-dash-nav {
+      display: flex;
+      gap: 8px;
+    }
+
+    .admin-nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 20px;
+      border-radius: 100px;
+      cursor: pointer;
+      font-family: var(--font-body);
+      transition: all 0.2s;
+    }
+
+    .admin-nav-btn:hover {
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .admin-nav-btn.active {
+      background: var(--white);
+      color: #000;
+    }
+
+    .admin-dash-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 40px;
+    }
+
+    .admin-tab-content {
+      display: none;
+    }
+
+    .admin-tab-content.active {
+      display: block;
+    }
+
+    /* Enquiries Tab Styles */
+    .enquiry-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .enquiry-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+      padding: 24px;
+      transition: all 0.2s;
+    }
+
+    .enquiry-card:hover {
+      background: rgba(255, 107, 0, 0.03);
+      border-color: rgba(255, 107, 0, 0.15);
+    }
+
+    .enquiry-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+
+    .enquiry-client-info h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+
+    .enquiry-client-info p {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.5);
+      font-family: var(--font-body);
+    }
+
+    .enquiry-date {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.3);
+      font-family: var(--font-body);
+    }
+
+    .enquiry-interest {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(255, 107, 0, 0.1);
+      color: var(--orange);
+      border: 1px solid rgba(255, 107, 0, 0.2);
+      padding: 4px 12px;
+      border-radius: 100px;
+      margin-bottom: 14px;
+    }
+
+    .enquiry-msg {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.7);
+      background: rgba(0, 0, 0, 0.2);
+      padding: 14px 18px;
+      border-radius: 10px;
+      border-left: 2px solid var(--orange);
+      font-family: var(--font-body);
+    }
+
+    .enquiry-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+      justify-content: flex-end;
+    }
+
+    .enquiry-action-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 100px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+
+    .enquiry-action-btn:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--white);
+    }
+
+    .enquiry-action-btn.reply:hover {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: var(--white);
+    }
+
+    /* Projects Management Tab Styles */
+    .proj-manage-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .proj-manage-header h3 {
+      font-family: var(--font-head);
+      font-size: 24px;
+      letter-spacing: 0.02em;
+      margin: 0;
+    }
+
+    .proj-manage-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .proj-manage-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .proj-manage-card {
+      background: rgba(255, 255, 255, 0.015);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 20px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 200px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .proj-manage-details {
+      position: relative;
+      z-index: 1;
+    }
+
+    .proj-manage-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+
+    .proj-manage-tag {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--orange);
+      letter-spacing: 0.05em;
+      background: rgba(255, 107, 0, 0.1);
+      padding: 3px 8px;
+      border-radius: 100px;
+    }
+
+    .proj-manage-num {
+      font-family: var(--font-display);
+      font-size: 32px;
+      color: rgba(255, 255, 255, 0.05);
+      line-height: 1;
+    }
+
+    .proj-manage-title {
+      font-family: var(--font-head);
+      font-size: 20px;
+      color: var(--white);
+      margin-bottom: 6px;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .proj-manage-desc {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.5);
+      line-height: 1.5;
+      margin-bottom: 12px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .proj-manage-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .proj-manage-tech span {
+      font-size: 9.5px;
+      background: rgba(255, 255, 255, 0.05);
+      color: rgba(255, 255, 255, 0.5);
+      padding: 2px 8px;
+      border-radius: 100px;
+    }
+
+    .proj-manage-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 20px;
+      justify-content: flex-end;
+      position: relative;
+      z-index: 1;
+    }
+
+    .proj-manage-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 100px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .proj-manage-btn:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--white);
+    }
+
+    .proj-manage-btn.edit:hover {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: var(--white);
+    }
+
+    .proj-manage-btn.delete:hover {
+      background: #dc2626;
+      border-color: #dc2626;
+      color: var(--white);
+    }
+
+    /* Dynamic overlay form modal */
+    .proj-form-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 11000;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+      padding: 24px;
+    }
+
+    .proj-form-modal.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .proj-form-card {
+      background: rgba(15, 8, 4, 0.95);
+      border: 1px solid rgba(255, 107, 0, 0.25);
+      border-radius: 24px;
+      width: 100%;
+      max-width: 550px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 36px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.9);
+      position: relative;
+      transform: translateY(20px);
+      transition: transform 0.3s;
+    }
+
+    .proj-form-modal.open .proj-form-card {
+      transform: translateY(0);
+    }
+
+    .proj-form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .proj-form-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    /* Toast System */
+    .admin-toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 12000;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .admin-toast {
+      background: rgba(15, 8, 4, 0.9);
+      border: 1px solid var(--orange);
+      border-radius: 12px;
+      padding: 16px 24px;
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+      transform: translateY(20px);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .admin-toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .admin-toast.error {
+      border-color: #dc2626;
+    }
+
+    .admin-toast-icon {
+      width: 8px;
+      height: 8px;
+      background: var(--orange);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .admin-toast.error .admin-toast-icon {
+      background: #dc2626;
+    }
+
+    .image-preview-box {
+      width: 100%;
+      height: 120px;
+      border-radius: 12px;
+      border: 1px dashed rgba(255, 255, 255, 0.2);
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+      color: rgba(255,255,255,0.4);
+      font-size: 12px;
+      font-family: var(--font-body);
+    }
+
+    /* Empty State */
+    .admin-empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: rgba(255, 255, 255, 0.4);
+      font-family: var(--font-body);
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="cur" id="cur"></div>
+  <div class="cur-ring" id="curR"></div>
+
+  <!-- Mobile Nav Drawer -->
+  <div class="nav-drawer" id="navDrawer">
+    <a href="#about" onclick="closeDrawer()">About</a>
+    <a href="#services" onclick="closeDrawer()">Services</a>
+    <a href="#projects" onclick="closeDrawer()">Projects</a>
+    <a href="#testimonials" onclick="closeDrawer()">Reviews</a>
+    <a href="#contact" onclick="closeDrawer()">Contact</a>
+    <a href="https://wa.me/919656324645?text=Hi%20Hadi%2C%20I%27d%20like%20to%20start%20a%20project!" target="_blank"
+      rel="noopener" class="nav-cta" onclick="closeDrawer()">
+      Start a Project <span class="arr">↗</span>
+    </a>
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">HADI MEHTHASH</a>
+    <div class="nav-pill">
+      <a href="#about" class="active">About</a>
+      <a href="#services">Services</a>
+      <a href="#projects">Projects</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="https://wa.me/919656324645?text=Hi%20Hadi%2C%20I%27d%20like%20to%20start%20a%20project!" target="_blank"
+      rel="noopener" class="nav-cta">
+      Start a Project <span class="arr">↗</span>
+    </a>
+    <div class="nav-hamburger" id="hamburger" onclick="toggleDrawer()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <canvas id="noise"></canvas>
+    <div class="hero-vignette"></div>
+    <div class="hero-name-wrap" aria-hidden="true">
+      <span class="hero-hi">Hi, I am</span>
+      <div class="hero-name">Mehthash</div>
+    </div>
+    <div class="hero-photo-glow"></div>
+    <img src="hadimehthash-removebg-preview.png" alt="Mehthash" class="hero-photo" onerror="this.style.display='none'">
+    <div class="hero-fg">
+      <div class="hero-left">
+        <div class="h-trust">Trusted by 200+ clients</div>
+        <h1 class="h-headline">Websites that turn<br>visitors into clients</h1>
+        <div class="h-btns">
+          <a href="https://wa.me/919656324645?text=Hi%20Hadi%2C%20I%27d%20like%20to%20start%20a%20project!"
+            target="_blank" rel="noopener" class="btn-p">
+            Start a Project <span class="bi">↗</span>
+          </a>
+          <a href="#services" class="btn-g">View My Work &nbsp;↓</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="card-avs">
+          <div class="av av1">AH</div>
+          <div class="av av2">SR</div>
+          <div class="av av3">MK</div>
+          <div class="av av4">PJ</div>
+          <div class="av av5">+</div>
+        </div>
+        <p class="card-txt"><strong>99.6% Of My Clients Are Satisfied</strong><br>— Be One Of Them Today.</p>
+        <div class="card-acts">
+          <a href="https://wa.me/919656324645?text=Hi%20Hadi%2C%20I%27d%20like%20to%20start%20a%20project!"
+            target="_blank" rel="noopener" class="cbtn cbtn-p">Free Consultation</a>
+          <span class="cbtn cbtn-s">24h Response</span>
+        </div>
+      </div>
+    </div>
+    <div class="ticker">
+      <div class="ticker-inner">
+        <div class="t-item">2 Years Experience <span class="t-dot"></span></div>
+        <div class="t-item">30+ Deliveries <span class="t-dot"></span></div>
+        <div class="t-item">99% Positive Reviews <span class="t-dot"></span></div>
+        <div class="t-item">Full Stack Developer <span class="t-dot"></span></div>
+        <div class="t-item">2 Years Experience <span class="t-dot"></span></div>
+        <div class="t-item">30+ Deliveries <span class="t-dot"></span></div>
+        <div class="t-item">99% Positive Reviews <span class="t-dot"></span></div>
+        <div class="t-item">Full Stack Developer <span class="t-dot"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ABOUT -->
+  <section class="about-sec" id="about">
+    <div class="about-grid">
+      <div class="reveal">
+        <div class="section-label">About Me</div>
+        <h2 class="section-title">Hi, I am<br>Mehthash</h2>
+        <p class="about-txt">I'm a student full stack developer based in Kozhikode, Kerala. I build real, functional web
+          products — from school management systems to startup websites and AI-powered tools. Every project I take on is
+          built to perform, not just look good.</p>
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="stat-num">2+</div>
+            <div class="stat-lbl">Years Experience</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">99%</div>
+            <div class="stat-lbl">Client Satisfaction</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">24h</div>
+            <div class="stat-lbl">Response Time</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">50+</div>
+            <div class="stat-lbl">Projects Done</div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal" style="transition-delay:.14s">
+        <div class="section-label">Tech Stack</div>
+        <h2 class="section-title" style="font-size:clamp(36px,4.5vw,46px);margin-bottom:26px">Tools I Use</h2>
+        <div class="tech-grid">
+          <div class="tech-chip"><span class="tc-dot"></span>React</div>
+          <div class="tech-chip"><span class="tc-dot"></span>Next.js</div>
+          <div class="tech-chip"><span class="tc-dot"></span>Node.js</div>
+          <div class="tech-chip"><span class="tc-dot"></span>Python</div>
+          <div class="tech-chip"><span class="tc-dot"></span>MongoDB</div>
+          <div class="tech-chip"><span class="tc-dot"></span>PostgreSQL</div>
+          <div class="tech-chip"><span class="tc-dot"></span>Tailwind CSS</div>
+          <div class="tech-chip"><span class="tc-dot"></span>Figma</div>
+          <div class="tech-chip"><span class="tc-dot"></span>Firebase</div>
+          <div class="tech-chip"><span class="tc-dot"></span>Docker</div>
+          <div class="tech-chip"><span class="tc-dot"></span>AWS</div>
+          <div class="tech-chip"><span class="tc-dot"></span>Git</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SERVICES -->
+  <section class="svc-sec" id="services">
+    <div class="svc-sec-inner">
+      <div class="svc-sec-head reveal">
+        <div class="section-label">My Services</div>
+        <h2 class="section-title" style="font-size:clamp(44px,6vw,82px)">How I Help<br>You Grow</h2>
+        <p class="svc-sub">Every service is crafted to help you grow — not just look good online.</p>
+      </div>
+      <div class="svc-list">
+        <a href="#contact" class="svc-list-item reveal">
+          <div class="svc-list-num">01</div>
+          <div class="svc-list-main">
+            <div class="svc-list-title">Full Stack Web Development</div>
+            <div class="svc-list-tags"><span>React</span><span>Next.js</span><span>Node.js</span><span>MongoDB</span>
+            </div>
+          </div>
+          <div class="svc-arr-circle">↗</div>
+        </a>
+        <a href="#contact" class="svc-list-item reveal" style="transition-delay:.08s">
+          <div class="svc-list-num">02</div>
+          <div class="svc-list-main">
+            <div class="svc-list-title">School Management Systems</div>
+            <div class="svc-list-tags"><span>Custom ERP</span><span>Dashboard</span><span>Admin Panel</span></div>
+          </div>
+          <div class="svc-arr-circle">↗</div>
+        </a>
+        <a href="#contact" class="svc-list-item reveal" style="transition-delay:.16s">
+          <div class="svc-list-num">03</div>
+          <div class="svc-list-main">
+            <div class="svc-list-title">Automation &amp; Integrations</div>
+            <div class="svc-list-tags"><span>APIs</span><span>Zapier</span><span>Python Scripts</span></div>
+          </div>
+          <div class="svc-arr-circle">↗</div>
+        </a>
+        <a href="#contact" class="svc-list-item reveal" style="transition-delay:.24s">
+          <div class="svc-list-num">04</div>
+          <div class="svc-list-main">
+            <div class="svc-list-title">Landing Pages &amp; Portfolios</div>
+            <div class="svc-list-tags"><span>UI/UX</span><span>Conversion</span><span>Branding</span></div>
+          </div>
+          <div class="svc-arr-circle">↗</div>
+        </a>
+        <a href="#contact" class="svc-list-item reveal" style="transition-delay:.32s">
+          <div class="svc-list-num">05</div>
+          <div class="svc-list-main">
+            <div class="svc-list-title">AI-Powered Web Tools</div>
+            <div class="svc-list-tags"><span>OpenAI</span><span>Gemini</span><span>LangChain</span><span>RAG</span>
+            </div>
+          </div>
+          <div class="svc-arr-circle">↗</div>
+        </a>
+      </div>
+      <div class="svc-cta-row reveal" style="transition-delay:.4s">
+        <p class="svc-cta-txt">Have a project in mind?<br><span>Let's build something together.</span></p>
+        <a href="https://wa.me/919656324645?text=Hi%20Hadi%2C%20I%27d%20like%20to%20start%20a%20project!"
+          target="_blank" rel="noopener" class="btn-p">
+          Start a Project <span class="bi">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- PROJECTS -->
+  <section class="proj-sec" id="projects">
+    <div class="proj-inner">
+      <div class="proj-head reveal">
+        <div class="section-label">Selected Work</div>
+        <h2 class="section-title" style="font-size:clamp(44px,6vw,82px)">Projects That<br>Made Impact</h2>
+      </div>
+      <div class="proj-grid">
+        <div class="proj-card proj-card-big reveal">
+          <div class="proj-card-bg" style="background:linear-gradient(135deg,#1a0800 0%,#3d1500 50%,#0d0500 100%)">
+          </div>
+          <div class="proj-tag">Full Stack</div>
+          <div class="proj-content">
+            <h3 class="proj-title">School Management System</h3>
+            <p class="proj-desc">Complete ERP for educational institutions — student records, attendance, fees, and
+              staff management in one platform.</p>
+            <div class="proj-tech"><span>React</span><span>Node.js</span><span>MongoDB</span><span>Express</span></div>
+          </div>
+          <div class="proj-num">01</div>
+          <a href="#" class="proj-link">View Project ↗</a>
+        </div>
+        <div class="proj-card reveal" style="transition-delay:.1s">
+          <div class="proj-card-bg" style="background:linear-gradient(135deg,#000d1a 0%,#001a33 50%,#000a14 100%)">
+          </div>
+          <div class="proj-tag">Web App</div>
+          <div class="proj-content">
+            <h3 class="proj-title">AI Content Generator</h3>
+            <p class="proj-desc">GPT-powered tool that writes marketing copy, blogs, and social posts in seconds.</p>
+            <div class="proj-tech"><span>Next.js</span><span>OpenAI</span><span>Tailwind</span></div>
+          </div>
+          <div class="proj-num">02</div>
+          <a href="#" class="proj-link">View Project ↗</a>
+        </div>
+        <div class="proj-card reveal" style="transition-delay:.2s">
+          <div class="proj-card-bg" style="background:linear-gradient(135deg,#0a0a00 0%,#1a1a00 50%,#0d0d00 100%)">
+          </div>
+          <div class="proj-tag">E-Commerce</div>
+          <div class="proj-content">
+            <h3 class="proj-title">Startup E-Shop</h3>
+            <p class="proj-desc">Full e-commerce platform with payments, inventory, and analytics dashboard for a
+              Kerala-based startup.</p>
+            <div class="proj-tech"><span>React</span><span>Stripe</span><span>Firebase</span></div>
+          </div>
+          <div class="proj-num">03</div>
+          <a href="#" class="proj-link">View Project ↗</a>
+        </div>
+        <div class="proj-card reveal" style="transition-delay:.3s">
+          <div class="proj-card-bg" style="background:linear-gradient(135deg,#0a0014 0%,#14002a 50%,#080010 100%)">
+          </div>
+          <div class="proj-tag">Automation</div>
+          <div class="proj-content">
+            <h3 class="proj-title">Business Workflow Bot</h3>
+            <p class="proj-desc">WhatsApp + email automation system that handles lead follow-ups and customer support
+              24/7.</p>
+            <div class="proj-tech"><span>Python</span><span>Twilio</span><span>FastAPI</span></div>
+          </div>
+          <div class="proj-num">04</div>
+          <a href="#" class="proj-link">View Project ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- TESTIMONIALS -->
+  <section class="testi-sec" id="testimonials">
+    <div class="testi-inner">
+      <div class="testi-layout">
+        <div class="testi-left reveal">
+          <div class="section-label">Testimonials</div>
+          <h2 class="testi-left-title">Trusted by<br>Clients<br>Worldwide</h2>
+          <div class="testi-arrows">
+            <button class="testi-arr" id="testiPrev">&#8592;</button>
+            <button class="testi-arr" id="testiNext">&#8594;</button>
+          </div>
+        </div>
+        <div class="testi-slider-wrap reveal" style="transition-delay:.1s">
+          <div class="testi-slider-track" id="testiTrack">
+            <div class="testi-card">
+              <div class="testi-card-top">
+                <div class="testi-card-name">Sulaiman Al-Amin</div>
+                <div class="testi-card-avatar" style="background:#7a3200">SA</div>
+              </div>
+              <div class="testi-card-score">5.0</div>
+              <div class="testi-card-stars">★★★★★</div>
+              <p class="testi-txt">Hadi built our entire school management system from scratch in under 6 weeks.
+                Absolutely world-class work and attention to detail.</p>
+            </div>
+            <div class="testi-card">
+              <div class="testi-card-top">
+                <div class="testi-card-name">Rahul Krishnan</div>
+                <div class="testi-card-avatar" style="background:#004d40">RK</div>
+              </div>
+              <div class="testi-card-score">5.0</div>
+              <div class="testi-card-stars">★★★★★</div>
+              <p class="testi-txt">Landing page conversion rate went up 340% after Hadi redesigned it. He doesn't just
+                code — he thinks about business results.</p>
+            </div>
+            <div class="testi-card">
+              <div class="testi-card-top">
+                <div class="testi-card-name">Priya Menon</div>
+                <div class="testi-card-avatar" style="background:#1a237e">PM</div>
+              </div>
+              <div class="testi-card-score">5.0</div>
+              <div class="testi-card-stars">★★★★★</div>
+              <p class="testi-txt">Fast, reliable, and incredibly talented. Delivered our e-commerce site with zero bugs
+                and ahead of schedule. Will definitely hire again.</p>
+            </div>
+            <div class="testi-card">
+              <div class="testi-card-top">
+                <div class="testi-card-name">Nadia Farooq</div>
+                <div class="testi-card-avatar" style="background:#880e4f">NF</div>
+              </div>
+              <div class="testi-card-score">5.0</div>
+              <div class="testi-card-stars">★★★★★</div>
+              <p class="testi-txt">The automation system Hadi built saves our team 20+ hours per week. The ROI was
+                immediate. Best investment we've made this year.</p>
+            </div>
+            <div class="testi-card">
+              <div class="testi-card-top">
+                <div class="testi-card-name">Ahmed Raza</div>
+                <div class="testi-card-avatar" style="background:#33691e">AR</div>
+              </div>
+              <div class="testi-card-score">5.0</div>
+              <div class="testi-card-stars">★★★★★</div>
+              <p class="testi-txt">Professional, communicative, and delivers exactly what he promises. The AI chatbot
+                completely transformed our customer support flow.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- MARQUEE -->
+  <div class="marquee-sec">
+    <div class="marquee-track">
+      <div class="marquee-item">TOGETHER <span class="marquee-star">✦</span> LET'S WORK</div>
+      <div class="marquee-item">TOGETHER <span class="marquee-star">✦</span> LET'S WORK</div>
+      <div class="marquee-item">TOGETHER <span class="marquee-star">✦</span> LET'S WORK</div>
+      <div class="marquee-item">TOGETHER <span class="marquee-star">✦</span> LET'S WORK</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- CONTACT -->
+  <section class="contact-sec" id="contact">
+    <div class="contact-in">
+      <div class="contact-grid">
+        <!-- Left: contact info + socials -->
+        <div class="contact-left reveal">
+          <div class="section-label">Contact me</div>
+          <h2 class="contact-ttl">Start Your<br>Project</h2>
+          <p class="contact-sub">I'll help you plan and build a website that actually performs. Reach out via the form
+            or find me on socials.</p>
+
+          <!-- Social Links — FIXED: all stack vertically, no overlap -->
+          <div class="social-links">
+            <a href="mailto:hadimehthash.web@gmail.com" class="social-link email">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              <span class="social-link-label">hadimehthash.web@gmail.com</span>
+              <span class="social-link-arr">↗</span>
+            </a>
+
+            <a href="https://www.linkedin.com/in/abdul-hadi-mehthash-b27861389/" target="_blank" rel="noopener"
+              class="social-link linkedin">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                <rect x="2" y="9" width="4" height="12" />
+                <circle cx="4" cy="4" r="2" />
+              </svg>
+              <span class="social-link-label">LinkedIn</span>
+              <span class="social-link-arr">↗</span>
+            </a>
+
+            <a href="https://github.com/abdulhadimehthash" target="_blank" rel="noopener" class="social-link github">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z" />
+              </svg>
+              <span class="social-link-label">GitHub</span>
+              <span class="social-link-arr">↗</span>
+            </a>
+
+            <a href="https://www.instagram.com/hadi.mehthashh/" target="_blank" rel="noopener"
+              class="social-link instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+              <span class="social-link-label">Instagram</span>
+              <span class="social-link-arr">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Form -->
+        <div class="contact-form reveal" style="transition-delay:.12s">
+          <div class="form-row">
+            <div class="form-field">
+              <label>Your Name</label>
+              <input type="text" placeholder="Robin Ford">
+            </div>
+            <div class="form-field">
+              <label>Email Address</label>
+              <input type="email" placeholder="hello@email.com">
+            </div>
+          </div>
+          <div class="form-field">
+            <label>I am interested in</label>
+            <select>
+              <option>Both web design and development</option>
+              <option>Web design only</option>
+              <option>Web development only</option>
+              <option>AI-Powered tools</option>
+              <option>Automation &amp; integrations</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Tell me about your project</label>
+            <textarea placeholder="Describe your project, goals, timeline..."></textarea>
+          </div>
+          <div class="form-check">
+            <input type="checkbox" id="privacyCheck">
+            <label class="form-check-lbl" for="privacyCheck">By submitting this form I accept the <a href="#">Privacy
+                Policy</a> of this site.</label>
+          </div>
+          <button class="form-submit" id="waFormBtn">Send Project Details <span class="arr">↗</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-top">
+      <div class="footer-left">
+        <div class="footer-tagline">Not just a website,<br>real business results</div>
+        <a href="https://wa.me/919656324645?text=Hi%20Hadi%2C%20I%27d%20like%20to%20start%20a%20project!"
+          target="_blank" rel="noopener" class="footer-cta-btn">
+          Start a Project <span class="arr">↗</span>
+        </a>
+
+        <!-- Footer Social Links -->
+        <div class="footer-socials">
+          <a href="mailto:hadimehthash.web@gmail.com" class="footer-social-btn email" title="Email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round" width="16" height="16">
+              <rect x="2" y="4" width="20" height="16" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+          </a>
+          <a href="https://www.linkedin.com/in/abdul-hadi-mehthash-b27861389/" target="_blank" rel="noopener"
+            class="footer-social-btn linkedin" title="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round" width="16" height="16">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+              <rect x="2" y="9" width="4" height="12" />
+              <circle cx="4" cy="4" r="2" />
+            </svg>
+          </a>
+          <a href="https://github.com/abdulhadimehthash" target="_blank" rel="noopener" class="footer-social-btn github"
+            title="GitHub">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="16" height="16">
+              <path
+                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z" />
+            </svg>
+          </a>
+          <a href="https://www.instagram.com/hadi.mehthashh/" target="_blank" rel="noopener"
+            class="footer-social-btn instagram" title="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round" width="16" height="16">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+            </svg>
+          </a>
+          <a href="https://wa.me/919656324645" target="_blank" rel="noopener" class="footer-social-btn whatsapp"
+            title="WhatsApp">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round" width="16" height="16">
+              <path
+                d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <span class="footer-big-name">MEHTHASH</span>
+    <div class="footer-bottom">
+      <div class="footer-dots">
+        <div class="footer-dot active"></div>
+        <div class="footer-dot"></div>
+        <div class="footer-dot"></div>
+      </div>
+      <span>© 2026 Abdul Hadi Mehthash · Kozhikode, Kerala</span>
+      <span>Built with care &amp; caffeine ☕</span>
+    </div>
+  </footer>
+
+  <!-- Admin Toast Notifications -->
+  <div class="admin-toast-container" id="adminToastContainer"></div>
+
+  <!-- Admin Login Overlay -->
+  <div class="admin-overlay" id="adminLoginOverlay">
+    <div class="admin-card">
+      <button class="admin-close-btn" onclick="closeAdminLogin()">×</button>
+      <div class="admin-header">
+        <h2>Admin Login</h2>
+        <p>Enter credentials to access dashboard</p>
+      </div>
+      <form id="adminLoginForm" onsubmit="handleAdminLogin(event)">
+        <div class="admin-field">
+          <label>Email Address</label>
+          <input type="email" id="adminEmail" required placeholder="admin@gmail.com" value="admin@gmail.com">
+        </div>
+        <div class="admin-field">
+          <label>Password</label>
+          <input type="password" id="adminPassword" required placeholder="••••••••">
+        </div>
+        <button type="submit" class="admin-btn admin-btn-primary">Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Overlay -->
+  <div class="admin-overlay" id="adminDashboardOverlay">
+    <div class="admin-dashboard-panel">
+      <div class="admin-dash-header">
+        <div class="admin-dash-title">
+          <h2>Hadi Portal</h2>
+          <span class="admin-badge">Admin</span>
+        </div>
+        <div class="admin-dash-nav">
+          <button class="admin-nav-btn active" id="tabBtnEnquiries" onclick="switchAdminTab('enquiries')">Enquiries</button>
+          <button class="admin-nav-btn" id="tabBtnProjects" onclick="switchAdminTab('projects')">Projects</button>
+          <button class="admin-nav-btn" style="border: 1px solid rgba(255,107,0,0.2); color: var(--orange);" onclick="handleAdminLogout()">Logout</button>
+        </div>
+      </div>
+      <div class="admin-dash-body">
+        <!-- Enquiries Tab -->
+        <div class="admin-tab-content active" id="tabEnquiries">
+          <div class="enquiry-list" id="adminEnquiryList">
+            <div class="admin-empty-state">Loading enquiries...</div>
+          </div>
+        </div>
+        <!-- Projects Tab -->
+        <div class="admin-tab-content" id="tabProjects">
+          <div class="proj-manage-header">
+            <h3>Manage Projects</h3>
+            <button class="admin-btn admin-btn-primary" style="width: auto;" onclick="openProjectFormModal()">+ Add New Project</button>
+          </div>
+          <div class="proj-manage-list" id="adminProjectList">
+            <div class="admin-empty-state">Loading projects...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project Form Modal -->
+  <div class="proj-form-modal" id="projectFormModal">
+    <div class="proj-form-card">
+      <button class="admin-close-btn" onclick="closeProjectFormModal()">×</button>
+      <div class="admin-header" style="margin-bottom: 24px;">
+        <h2 id="projFormTitle" style="font-size: 28px;">Add New Project</h2>
+        <p>Define details, technologies, and images</p>
+      </div>
+      <form id="projectForm" onsubmit="handleSaveProject(event)">
+        <input type="hidden" id="projId">
+        <div class="proj-form-row">
+          <div class="admin-field">
+            <label>Project Title</label>
+            <input type="text" id="projTitle" required placeholder="e.g. School ERP">
+          </div>
+          <div class="admin-field">
+            <label>Category/Tag</label>
+            <input type="text" id="projTag" required placeholder="e.g. Full Stack">
+          </div>
+        </div>
+        <div class="admin-field">
+          <label>Description</label>
+          <textarea id="projDesc" required placeholder="Brief description of project features and details..." style="min-height: 70px;"></textarea>
+        </div>
+        <div class="proj-form-row">
+          <div class="admin-field">
+            <label>Technologies (Comma Separated)</label>
+            <input type="text" id="projTech" required placeholder="e.g. React, Node.js, MongoDB">
+          </div>
+          <div class="admin-field">
+            <label>Order (Num)</label>
+            <input type="text" id="projNum" required placeholder="e.g. 05">
+          </div>
+        </div>
+        <div class="admin-field">
+          <label>Project Link</label>
+          <input type="text" id="projLink" required placeholder="e.g. # or external URL">
+        </div>
+        <div class="admin-field" style="margin-bottom: 12px;">
+          <label>Background Style (CSS Gradient or Color)</label>
+          <input type="text" id="projBgStyle" placeholder="e.g. linear-gradient(135deg, #000 0%, #333 100%)">
+        </div>
+        <div class="admin-field" style="border: none; padding-bottom: 0;">
+          <label>Project Photo (Upload or Paste URL)</label>
+          <input type="text" id="projImageUrl" placeholder="Paste image URL directly or upload below" oninput="updateImagePreview()">
+          <input type="file" id="projImageFile" accept="image/*" style="margin-top: 10px;" onchange="handleImageUpload(event)">
+          <div class="image-preview-box" id="projImagePreview">No Image Preview</div>
+        </div>
+        <div class="proj-form-actions">
+          <button type="submit" class="admin-btn admin-btn-primary">Save Project</button>
+          <button type="button" class="admin-btn admin-btn-secondary" onclick="closeProjectFormModal()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Supabase Configuration
+    const supabaseUrl = 'https://xgqxshxyavjgrjufkbra.supabase.co';
+    const supabaseKey = 'sb_publishable_m6OG5IY46Bn-9OgYjD4d3A_v95AlpDA';
+    const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
+
+    let currentAdminTab = 'enquiries';
+    let projectsData = [];
+
+    // Helper: Escape HTML
+    function escapeHtml(str) {
+      if (!str) return '';
+      return str.replace(/[&<>'"]/g, 
+        tag => ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          "'": '&#39;',
+          '"': '&quot;'
+        }[tag] || tag)
+      );
+    }
+
+    // Toast Notification System
+    function showToast(message, isError = false) {
+      const container = document.getElementById('adminToastContainer');
+      if (!container) return;
+      const toast = document.createElement('div');
+      toast.className = `admin-toast ${isError ? 'error' : ''}`;
+      toast.innerHTML = `
+        <div class="admin-toast-icon"></div>
+        <div>${message}</div>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => toast.classList.add('show'), 10);
+      setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => toast.remove(), 300);
+      }, 4000);
+    }
+
+    // Keyboard sequence listener for 7676
+    let keySequence = '';
+    document.addEventListener('keydown', async (e) => {
+      // Ignore keypresses if typing in input/textarea/select elements (unless it's escape)
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
+        if (e.key === 'Escape') {
+          closeAdminLogin();
+          closeProjectFormModal();
+        }
+        return;
+      }
+      
+      keySequence += e.key;
+      if (keySequence.endsWith('7676')) {
+        keySequence = '';
+        const session = await checkAdminSession();
+        if (session) {
+          openAdminDashboard();
+        } else {
+          openAdminLogin();
+        }
+      }
+      if (keySequence.length > 20) {
+        keySequence = keySequence.substring(keySequence.length - 10);
+      }
+    });
+
+    async function checkAdminSession() {
+      try {
+        const { data: { session } } = await supabaseClient.auth.getSession();
+        return session;
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function openAdminLogin() {
+      document.getElementById('adminLoginOverlay').classList.add('open');
+    }
+
+    function closeAdminLogin() {
+      document.getElementById('adminLoginOverlay').classList.remove('open');
+    }
+
+    function openAdminDashboard() {
+      document.getElementById('adminDashboardOverlay').classList.add('open');
+      switchAdminTab(currentAdminTab);
+    }
+
+    function closeAdminDashboard() {
+      document.getElementById('adminDashboardOverlay').classList.remove('open');
+    }
+
+    // Admin Auth Handlers
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('adminEmail').value.trim();
+      const password = document.getElementById('adminPassword').value.trim();
+
+      try {
+        const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+        if (error) {
+          showToast(error.message, true);
+          return;
+        }
+        showToast('Logged in successfully!');
+        closeAdminLogin();
+        openAdminDashboard();
+      } catch (err) {
+        showToast('Login error: ' + err.message, true);
+      }
+    }
+
+    async function handleAdminLogout() {
+      await supabaseClient.auth.signOut();
+      document.getElementById('adminDashboardOverlay').classList.remove('open');
+      showToast('Logged out successfully.');
+    }
+
+    // Switch Admin Tabs
+    function switchAdminTab(tabName) {
+      currentAdminTab = tabName;
+      document.querySelectorAll('.admin-nav-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.admin-tab-content').forEach(content => content.classList.remove('active'));
+
+      if (tabName === 'enquiries') {
+        document.getElementById('tabBtnEnquiries').classList.add('active');
+        document.getElementById('tabEnquiries').classList.add('active');
+        fetchEnquiries();
+      } else if (tabName === 'projects') {
+        document.getElementById('tabBtnProjects').classList.add('active');
+        document.getElementById('tabProjects').classList.add('active');
+        fetchProjectsAdmin();
+      }
+    }
+
+    // Enquiries Operations
+    async function fetchEnquiries() {
+      const container = document.getElementById('adminEnquiryList');
+      if (!container) return;
+      container.innerHTML = '<div class="admin-empty-state">Loading enquiries...</div>';
+
+      const { data, error } = await supabaseClient
+        .from('enquiries')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        container.innerHTML = `<div class="admin-empty-state" style="color: #dc2626;">Error: ${error.message}</div>`;
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        container.innerHTML = '<div class="admin-empty-state">No enquiries received yet.</div>';
+        return;
+      }
+
+      container.innerHTML = '';
+      data.forEach(enq => {
+        const card = document.createElement('div');
+        card.className = 'enquiry-card';
+        const dateStr = new Date(enq.created_at).toLocaleString();
+        card.innerHTML = `
+          <div class="enquiry-card-header">
+            <div class="enquiry-client-info">
+              <h3>${escapeHtml(enq.name)}</h3>
+              <p>${escapeHtml(enq.email)}</p>
+            </div>
+            <div class="enquiry-date">${dateStr}</div>
+          </div>
+          ${enq.interest ? `<div class="enquiry-interest">${escapeHtml(enq.interest)}</div>` : ''}
+          ${enq.message ? `<div class="enquiry-msg">${escapeHtml(enq.message)}</div>` : ''}
+          <div class="enquiry-actions">
+            <a class="enquiry-action-btn reply" href="mailto:${enq.email}?subject=Regarding%20your%20enquiry">Reply via Email</a>
+            <button class="enquiry-action-btn" style="color: #dc2626; border-color: rgba(220,38,38,0.2);" onclick="deleteEnquiry(${enq.id})">Delete</button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    async function deleteEnquiry(id) {
+      if (!confirm('Are you sure you want to delete this enquiry?')) return;
+      const { error } = await supabaseClient.from('enquiries').delete().eq('id', id);
+      if (error) {
+        showToast(error.message, true);
+      } else {
+        showToast('Enquiry deleted successfully.');
+        fetchEnquiries();
+      }
+    }
+
+    // Projects CRUD Operations (Admin)
+    async function fetchProjectsAdmin() {
+      const container = document.getElementById('adminProjectList');
+      if (!container) return;
+      container.innerHTML = '<div class="admin-empty-state">Loading projects...</div>';
+
+      const { data, error } = await supabaseClient
+        .from('projects')
+        .select('*')
+        .order('num', { ascending: true });
+
+      if (error) {
+        container.innerHTML = `<div class="admin-empty-state" style="color: #dc2626;">Error: ${error.message}</div>`;
+        return;
+      }
+
+      projectsData = data || [];
+
+      if (projectsData.length === 0) {
+        container.innerHTML = '<div class="admin-empty-state">No projects found. Add one!</div>';
+        return;
+      }
+
+      container.innerHTML = '';
+      projectsData.forEach(proj => {
+        const card = document.createElement('div');
+        card.className = 'proj-manage-card';
+        if (proj.image_url) {
+          card.style.backgroundImage = `linear-gradient(rgba(10,5,2,0.9), rgba(10,5,2,0.9)), url(${proj.image_url})`;
+          card.style.backgroundSize = 'cover';
+          card.style.backgroundPosition = 'center';
+        } else if (proj.bg_style) {
+          card.style.background = proj.bg_style;
+        }
+        const techSpans = proj.tech.map(t => `<span>${escapeHtml(t)}</span>`).join('');
+        card.innerHTML = `
+          <div class="proj-manage-details">
+            <div class="proj-manage-card-top">
+              <span class="proj-manage-tag">${escapeHtml(proj.tag)}</span>
+              <span class="proj-manage-num">${escapeHtml(proj.num)}</span>
+            </div>
+            <h4 class="proj-manage-title">${escapeHtml(proj.title)}</h4>
+            <p class="proj-manage-desc">${escapeHtml(proj.description)}</p>
+            <div class="proj-manage-tech">${techSpans}</div>
+          </div>
+          <div class="proj-manage-actions">
+            <button class="proj-manage-btn edit" onclick="openProjectFormModal(${proj.id})">Edit</button>
+            <button class="proj-manage-btn delete" onclick="deleteProject(${proj.id})">Delete</button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    async function deleteProject(id) {
+      if (!confirm('Are you sure you want to delete this project?')) return;
+      const { error } = await supabaseClient.from('projects').delete().eq('id', id);
+      if (error) {
+        showToast(error.message, true);
+      } else {
+        showToast('Project deleted successfully.');
+        fetchProjectsAdmin();
+        loadHomepageProjects();
+      }
+    }
+
+    function openProjectFormModal(id = null) {
+      const modal = document.getElementById('projectFormModal');
+      const form = document.getElementById('projectForm');
+      form.reset();
+      document.getElementById('projId').value = '';
+      document.getElementById('projImagePreview').style.backgroundImage = 'none';
+      document.getElementById('projImagePreview').innerText = 'No Image Preview';
+
+      if (id) {
+        document.getElementById('projFormTitle').innerText = 'Edit Project';
+        const proj = projectsData.find(p => p.id === id);
+        if (proj) {
+          document.getElementById('projId').value = proj.id;
+          document.getElementById('projTitle').value = proj.title;
+          document.getElementById('projTag').value = proj.tag;
+          document.getElementById('projDesc').value = proj.description;
+          document.getElementById('projTech').value = proj.tech.join(', ');
+          document.getElementById('projNum').value = proj.num;
+          document.getElementById('projLink').value = proj.link;
+          document.getElementById('projBgStyle').value = proj.bg_style || '';
+          document.getElementById('projImageUrl').value = proj.image_url || '';
+          updateImagePreview();
+        }
+      } else {
+        document.getElementById('projFormTitle').innerText = 'Add New Project';
+      }
+      modal.classList.add('open');
+    }
+
+    function closeProjectFormModal() {
+      document.getElementById('projectFormModal').classList.remove('open');
+    }
+
+    function updateImagePreview() {
+      const url = document.getElementById('projImageUrl').value.trim();
+      const preview = document.getElementById('projImagePreview');
+      if (url) {
+        preview.style.backgroundImage = `url('${url}')`;
+        preview.innerText = '';
+      } else {
+        preview.style.backgroundImage = 'none';
+        preview.innerText = 'No Image Preview';
+      }
+    }
+
+    async function handleImageUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const preview = document.getElementById('projImagePreview');
+      preview.innerText = 'Uploading...';
+
+      const fileExt = file.name.split('.').pop();
+      const fileName = `${Math.random().toString(36).substring(2)}.${fileExt}`;
+      const filePath = `${fileName}`;
+
+      try {
+        const { error: uploadError } = await supabaseClient.storage
+          .from('project-photos')
+          .upload(filePath, file);
+
+        if (uploadError) {
+          showToast(uploadError.message, true);
+          preview.innerText = 'Upload failed';
+          return;
+        }
+
+        const { data: { publicUrl } } = supabaseClient.storage
+          .from('project-photos')
+          .getPublicUrl(filePath);
+
+        document.getElementById('projImageUrl').value = publicUrl;
+        updateImagePreview();
+        showToast('Image uploaded successfully!');
+      } catch (err) {
+        showToast(err.message, true);
+        preview.innerText = 'Upload failed';
+      }
+    }
+
+    async function handleSaveProject(e) {
+      e.preventDefault();
+      const id = document.getElementById('projId').value;
+      const title = document.getElementById('projTitle').value.trim();
+      const tag = document.getElementById('projTag').value.trim();
+      const description = document.getElementById('projDesc').value.trim();
+      const tech = document.getElementById('projTech').value.split(',').map(t => t.trim()).filter(Boolean);
+      const num = document.getElementById('projNum').value.trim();
+      const link = document.getElementById('projLink').value.trim();
+      const bg_style = document.getElementById('projBgStyle').value.trim() || null;
+      const image_url = document.getElementById('projImageUrl').value.trim() || null;
+
+      const projectObj = { title, tag, description, tech, num, link, bg_style, image_url };
+
+      let res;
+      if (id) {
+        res = await supabaseClient.from('projects').update(projectObj).eq('id', id);
+      } else {
+        res = await supabaseClient.from('projects').insert([projectObj]);
+      }
+
+      if (res.error) {
+        showToast(res.error.message, true);
+      } else {
+        showToast(id ? 'Project updated successfully!' : 'Project added successfully!');
+        closeProjectFormModal();
+        fetchProjectsAdmin();
+        loadHomepageProjects();
+      }
+    }
+
+    // Dynamic Homepage Projects Loading
+    async function loadHomepageProjects() {
+      const grid = document.querySelector('.proj-grid');
+      if (!grid) return;
+
+      const { data, error } = await supabaseClient
+        .from('projects')
+        .select('*')
+        .order('num', { ascending: true });
+
+      if (error) {
+        console.error('Error loading projects:', error);
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        grid.innerHTML = '<div class="admin-empty-state" style="grid-column: 1/-1;">No projects to display.</div>';
+        return;
+      }
+
+      grid.innerHTML = '';
+      data.forEach((proj, idx) => {
+        const isBig = idx === 0;
+        const delay = idx > 0 ? `style="transition-delay:${idx * 0.1}s"` : '';
+        const cardClass = isBig ? 'proj-card proj-card-big reveal' : 'proj-card reveal';
+
+        const bgStyle = proj.image_url 
+          ? `background-image: url('${proj.image_url}'); background-size: cover; background-position: center;`
+          : `background: ${proj.bg_style || 'linear-gradient(135deg,#1a0800 0%,#3d1500 50%,#0d0500 100%)'}`;
+
+        const techSpans = proj.tech.map(t => `<span>${escapeHtml(t)}</span>`).join('');
+
+        const card = document.createElement('div');
+        card.className = cardClass;
+        if (delay) card.setAttribute('style', `transition-delay:${idx * 0.1}s`);
+        
+        card.innerHTML = `
+          <div class="proj-card-bg" style="${bgStyle}"></div>
+          <div class="proj-tag">${escapeHtml(proj.tag)}</div>
+          <div class="proj-content">
+            <h3 class="proj-title">${escapeHtml(proj.title)}</h3>
+            <p class="proj-desc">${escapeHtml(proj.description)}</p>
+            <div class="proj-tech">${techSpans}</div>
+          </div>
+          <div class="proj-num">${escapeHtml(proj.num)}</div>
+          <a href="${escapeHtml(proj.link)}" class="proj-link" target="${proj.link.startsWith('http') ? '_blank' : '_self'}">View Project ↗</a>
+        `;
+        grid.appendChild(card);
+      });
+
+      // Re-observe dynamic project reveal items
+      if (window.revealObserver) {
+        grid.querySelectorAll('.reveal').forEach(r => window.revealObserver.observe(r));
+      }
+    }
+
+    // Call on load
+    document.addEventListener('DOMContentLoaded', () => {
+      loadHomepageProjects();
+    });
+
+    /* Mobile nav drawer */
+    function toggleDrawer() {
+      const d = document.getElementById('navDrawer');
+      const h = document.getElementById('hamburger');
+      d.style.display = d.style.display === 'flex' ? 'none' : 'flex';
+      setTimeout(() => d.classList.toggle('open'), 10);
+      h.classList.toggle('open');
+      document.body.style.overflow = d.classList.contains('open') ? 'hidden' : '';
+    }
+    function closeDrawer() {
+      const d = document.getElementById('navDrawer');
+      const h = document.getElementById('hamburger');
+      d.classList.remove('open'); h.classList.remove('open');
+      document.body.style.overflow = '';
+      setTimeout(() => { if (!d.classList.contains('open')) d.style.display = 'none'; }, 300);
+    }
+    document.getElementById('navDrawer').style.display = 'none';
+
+    /* Grain noise */
+    (function () {
+      const c = document.getElementById('noise'); if (!c) return;
+      const x = c.getContext('2d');
+      const SZ = 90, AL = 55;
+      const pc = document.createElement('canvas'); pc.width = pc.height = SZ;
+      const px = pc.getContext('2d'); const pd = px.createImageData(SZ, SZ); const pl = SZ * SZ * 4;
+      let cW = 0, cH = 0;
+      function resize() {
+        const dpr = window.devicePixelRatio || 1;
+        const par = c.parentElement; const r = par ? par.getBoundingClientRect() : { width: innerWidth, height: innerHeight };
+        cW = r.width; cH = r.height; c.width = cW * dpr; c.height = cH * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); drawOnce();
+      }
+      function drawOnce() {
+        if (!cW || !cH) return;
+        for (let i = 0; i < pl; i += 4) { const v = Math.random() * 255; pd.data[i] = pd.data[i + 1] = pd.data[i + 2] = v; pd.data[i + 3] = AL; }
+        px.putImageData(pd, 0, 0); x.clearRect(0, 0, cW, cH);
+        const pat = x.createPattern(pc, 'repeat'); if (pat) { x.fillStyle = pat; x.fillRect(0, 0, cW, cH); }
+      }
+      window.addEventListener('resize', resize); resize();
+    })();
+
+    /* Custom cursor */
+    (function () {
+      if (window.matchMedia('(hover:none),(pointer:coarse)').matches) return;
+      const cur = document.getElementById('cur'); const ring = document.getElementById('curR');
+      if (!cur || !ring) return;
+      let mx = 0, my = 0, rx = 0, ry = 0;
+      document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+      (function tick() {
+        cur.style.left = mx + 'px'; cur.style.top = my + 'px';
+        rx += (mx - rx) * .13; ry += (my - ry) * .13;
+        ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+        requestAnimationFrame(tick);
+      })();
+      document.querySelectorAll('a,button,.svc-list-item,.proj-card,.testi-card,.social-link').forEach(el => {
+        el.addEventListener('mouseenter', () => { cur.style.width = cur.style.height = '18px'; ring.style.width = ring.style.height = '48px'; });
+        el.addEventListener('mouseleave', () => { cur.style.width = cur.style.height = '10px'; ring.style.width = ring.style.height = '34px'; });
+      });
+    })();
+
+    /* Scroll reveal */
+    (function () {
+      const io = new IntersectionObserver(e => e.forEach(i => i.isIntersecting && i.target.classList.add('on')), { threshold: .1 });
+      window.revealObserver = io;
+      document.querySelectorAll('.reveal').forEach(r => io.observe(r));
+    })();
+
+    /* Nav active */
+    document.querySelectorAll('.nav-pill a').forEach(l => l.addEventListener('click', function () {
+      document.querySelectorAll('.nav-pill a').forEach(x => x.classList.remove('active'));
+      this.classList.add('active');
+    }));
+
+    /* Hero entry */
+    (function () {
+      const els = [
+        { el: document.querySelector('.hero-name'), delay: 0 },
+        { el: document.querySelector('.hero-hi'), delay: 200 },
+        { el: document.querySelector('.hero-left'), delay: 350 },
+        { el: document.querySelector('.hero-card'), delay: 500 },
+      ];
+      els.forEach(({ el, delay }) => {
+        if (!el) return; el.style.opacity = '0';
+        setTimeout(() => { el.style.transition = 'opacity .8s ease, transform .8s ease'; el.style.opacity = '1'; }, delay + 100);
+      });
+    })();
+
+    /* Testimonials slider */
+    (function () {
+      const track = document.getElementById('testiTrack');
+      const prev = document.getElementById('testiPrev');
+      const next = document.getElementById('testiNext');
+      if (!track || !prev || !next) return;
+      let idx = 0; const cardW = 296;
+      const cards = track.querySelectorAll('.testi-card');
+      const max = Math.max(0, cards.length - 2);
+      function update() { track.style.transform = 'translateX(-' + (idx * cardW) + 'px)'; }
+      prev.addEventListener('click', () => { idx = Math.max(0, idx - 1); update(); });
+      next.addEventListener('click', () => { idx = Math.min(max, idx + 1); update(); });
+    })();
+
+    /* Smooth scroll */
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', function (e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      });
+    });
+
+    /* WhatsApp form submit */
+    document.getElementById('waFormBtn').addEventListener('click', async function (e) {
+      e.preventDefault();
+      const nameEl = document.querySelector('.form-field input[type=text]');
+      const emailEl = document.querySelector('.form-field input[type=email]');
+      const interestEl = document.querySelector('.form-field select');
+      const msgEl = document.querySelector('.form-field textarea');
+
+      const name = (nameEl ? nameEl.value.trim() : '') || 'there';
+      const email = (emailEl ? emailEl.value.trim() : '') || '';
+      const interest = (interestEl ? interestEl.value : '') || '';
+      const msg = (msgEl ? msgEl.value.trim() : '') || '';
+
+      // Basic validation
+      if (!email) {
+        showToast('Please enter your email address.', true);
+        return;
+      }
+
+      showToast('Sending enquiry...');
+
+      try {
+        // Save to Supabase
+        const { error } = await supabaseClient.from('enquiries').insert([
+          { name, email, interest, message: msg }
+        ]);
+
+        if (error) {
+          console.error(error);
+          showToast('Could not save enquiry, opening WhatsApp...', true);
+        } else {
+          showToast('Enquiry received! Opening WhatsApp...');
+          // Reset form fields
+          if (nameEl) nameEl.value = '';
+          if (emailEl) emailEl.value = '';
+          if (msgEl) msgEl.value = '';
+        }
+      } catch (err) {
+        console.error(err);
+      }
+
+      const text = encodeURIComponent(
+        'Hi Hadi! I want to start a project.\n\n' +
+        'Name: ' + name + '\n' +
+        'Email: ' + email + '\n' +
+        'Service: ' + interest + '\n' +
+        'Project Details: ' + msg
+      );
+      window.open('https://wa.me/919656324645?text=' + text, '_blank');
+    });
+
+    /* Scroll spy */
+    (function () {
+      const sections = ['about', 'services', 'projects', 'testimonials', 'contact'];
+      const navLinks = document.querySelectorAll('.nav-pill a');
+      function onScroll() {
+        let current = '';
+        sections.forEach(id => {
+          const el = document.getElementById(id);
+          if (el && window.scrollY >= el.offsetTop - 120) current = id;
+        });
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+        });
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+    })();
+
+    /* Service items expand */
+    (function () {
+      const items = document.querySelectorAll('.svc-list-item');
+      items.forEach(item => {
+        item.addEventListener('click', function (e) {
+          e.preventDefault();
+          const isOpen = this.classList.contains('open');
+          items.forEach(i => i.classList.remove('open'));
+          if (!isOpen) this.classList.add('open');
+        });
+      });
+    })();
+  </script>
+</body>
+
+</html>
