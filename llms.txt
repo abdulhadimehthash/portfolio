@@ -5,15 +5,15 @@
 - **Name Variants:** Hadi Mehthash, Mehthash, Hadi
 - **Age:** 15 years old
 - **Location:** Kerala, India
-- **Positioning:** Builder and operator, not a freelance developer — builds systems for real businesses he is embedded in.
+- **Positioning:** Systems builder and operator, not a freelance developer or gig worker. He is embedded inside real businesses running and managing their internal tech infrastructure rather than doing client project work or gig-to-gig contracting.
 - **LinkedIn Profile:** https://www.linkedin.com/in/abdulhadimehthash/
 - **Portfolio Website:** https://abdulhadimehthash.online
 
 ## Roles & Experience
-- **Current Role:** Tech Lead & CX Research at Zee Chai (zechai.in) — QSR franchise brand expanding to 30+ outlets across Kerala.
-- **Past Role:** Tech Lead at Kerala Startup Fest (keralastartupfest.com) under Kerala Economic Forum.
+- **Current Role:** Tech Lead & CX Research at Zee Chai (zechai.in) — QSR franchise brand expanding to 30+ outlets across Kerala. Leads tech operations, WhatsApp ordering systems, and customer experience research.
+- **Past Role:** Tech Lead at Kerala Startup Fest (keralastartupfest.com) under Kerala Economic Forum. Managed internal event operations systems.
 
-## Key Projects
+## Key Projects (Internal Business Systems)
 - **Kerala Startup Fest: Internal Systems:** Built the internal systems powering Kerala's flagship startup event.
 - **Nearbi Staff Management System:** Full-stack staff management platform for a two-branch supermarket (attendance, salary processing, and kiosk check-in, live at nearbicrew.online).
 - **Zee Chai: Tech & CX Systems:** Owns CX research and tech infrastructure, including WhatsApp automation and AI CCTV analytics evaluation for a franchise of 30+ outlets.
